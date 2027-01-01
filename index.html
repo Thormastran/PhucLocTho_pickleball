@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Khảo sát kỹ năng pickleball</title>
+<meta name="claude:search" content="Form khảo sát kỹ năng pickleball bằng tiếng Việt. Người chơi bấm vào từng khu vực trên sân và chấm 24 kỹ năng theo số quả đạt trong 10 quả, rồi nhận danh sách điểm yếu, giáo án buổi tập và lịch sử các lần đo. Pickleball skills assessment, self-evaluation, training plan.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a27);--ink:light-dark(#10233a,#eaf1f8);--mut:light-dark(#4d6074,#a9bacb);--line:light-dark(#cbd6e1,#33465b);--court:light-dark(#1a5a9e,#164a82);--blue:light-dark(#1a5a9e,#7db8f0);--on:light-dark(#fff,#0f1a27);--soft:light-dark(#e4eef8,#1a2c41);--red:light-dark(#c23a22,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0;font-weight:700}
+h1{font-size:clamp(34px,5vw,50px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:24px}p{margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:6px;background:none;cursor:pointer;font-weight:500}
+.main{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid #e8b400;outline-offset:2px}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--court);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px clamp(20px,4vw,56px);align-items:center}
+.hero header{grid-column:1/-1;display:grid;gap:8px}.hero header p{max-width:62ch}
+#court{width:100%;display:block;max-height:560px}
+#court g{cursor:pointer;outline:none}#court text{font:600 18px "Be Vietnam Pro",sans-serif;text-anchor:middle;pointer-events:none}
+#court .n{font:700 32px "Barlow Condensed",sans-serif}
+#court .z{stroke:#fff;stroke-width:3}#court .on .z{stroke:#ffd83a;stroke-width:6}#court g:focus-visible .z{stroke:#ffd83a;stroke-width:8}
+#pane{display:grid;gap:14px}#pane h2{font-size:34px}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.hero .scale button{padding:6px 2px;border-color:#fff;color:#fff;min-height:56px;font-weight:600;font-size:17px}
+.hero .scale button[aria-pressed=true]{background:#fff;color:#123f70}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.hero .nav button{border-color:#ffffff80}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero band"><div class="in">
+<header><h1>Khảo sát kỹ năng pickleball</h1><p>Mỗi mục thử 10 quả, đếm số quả đạt rồi chọn mức. Bấm vào một khu vực trên sân để bắt đầu.</p></header>
+<svg id="court" viewBox="0 0 440 420" role="group" aria-label="Nửa sân của bạn, lưới ở phía trên"></svg>
+<div id="pane"><h2 id="zn"></h2><p id="zq"></p><p>Trong 10 quả, đạt mấy quả?</p><div class="scale" id="zs"></div><div class="nav"><button id="prev">Khu trước</button><button id="next">Khu tiếp</button></div><p id="zc" aria-live="polite"></p></div>
+</div></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:20px}
+.info label{display:grid;gap:4px;font-weight:500;font-size:15px;align-content:start}
+.info input,.info select{height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);font-size:16px;width:100%;font-weight:400}
+</style>
+<section class="band" style="background:var(--soft)"><div class="in"><h2>Người chơi</h2>
+<div class="info">
+<label>Tên<input id="f-name" autocomplete="off"></label>
+<label>Tay thuận<select id="f-hand"><option value="">Chọn</option><option>Tay phải</option><option>Tay trái</option></select></label>
+<label>Nội dung chính<select id="f-type"><option value="">Chọn</option><option>Đánh đôi</option><option>Đôi nam nữ</option><option>Đánh đơn</option></select></label>
+<label>Điểm DUPR (nếu có)<input id="f-dupr" inputmode="decimal" placeholder="Ví dụ 3,75"></label>
+<label>Mục tiêu 3 tháng tới<input id="f-goal" placeholder="Ví dụ vào tứ kết giải"></label>
+<label>Cơ thể cần lưu ý<input id="f-body" placeholder="Ví dụ mỏi khuỷu tay"></label>
+</div></div></section>
+
+<style>
+#skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:40px clamp(24px,4vw,56px);margin-top:28px}
+fieldset{border:0;margin:0;padding:14px 0;border-top:1px solid var(--line)}legend{float:left;width:100%;padding:0;font-weight:600}
+fieldset p{clear:both;font-size:15px;margin-bottom:8px}
+#skills h3{padding-bottom:10px}
+.scale label{position:relative;display:grid;place-items:center;height:44px;border:1px solid var(--line);border-radius:6px;cursor:pointer;font-weight:500;font-size:15px}
+.scale input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.scale label:has(:checked){background:var(--blue);border-color:var(--blue);color:var(--on)}
+.scale label:has(:focus-visible){outline:3px solid #e8b400;outline-offset:2px}
+</style>
+<section class="band"><div class="in"><h2>Kỹ năng</h2><p class="mut">Chọn số quả (hoặc số lần) đạt trong 10. Mục nào chưa thử thì để trống.</p><div id="skills"></div></div></section>
+
+<style>
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px clamp(24px,5vw,72px);margin-top:24px}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}}
+#avg{font:700 84px/1 "Barlow Condensed",sans-serif}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2.4em;gap:10px;align-items:center;padding:6px 0;font-size:15px}
+.bar i{display:block;height:14px;background:var(--line)}.bar b{display:block;height:100%;background:var(--blue)}.bar.low b{background:var(--red)}.bar span:last-child{text-align:right;font-weight:600}
+#plan{list-style:none;margin:16px 0 0;padding:0}#plan li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+#plan .m{font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--blue)}#plan .w{color:var(--red);font-weight:600;font-size:15px}
+.len{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.len select{height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px;font-size:16px}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+</style>
+<section class="band" id="ketqua" style="background:var(--soft)"><div class="in"><h2>Kết quả và buổi tập</h2>
+<div class="res"><div><p id="avg">–</p><p class="mut" id="avgt"></p><div id="bars" style="margin-top:18px"></div></div>
+<div><h3>Tập điểm yếu trước</h3><div class="len"><label for="f-len">Một buổi tập</label><select id="f-len"><option value="60">60 phút</option><option value="90">90 phút</option><option value="120" selected>120 phút</option><option value="180">180 phút</option></select></div><ul id="plan"></ul></div></div>
+<div class="act"><button class="main" id="save">Lưu lần đo này</button><button id="copy">Sao chép kết quả</button><button id="reset">Làm lại từ đầu</button><button id="undo" hidden>Hoàn tác</button></div>
+<p id="msg" role="status" style="margin-top:10px;min-height:1.6em"></p>
+</div></section>
+
+<style>
+#hist>div{display:grid;grid-template-columns:minmax(0,1fr) 4.5em auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+#hist strong{font:700 32px/1 "Barlow Condensed",sans-serif;text-align:right}#hist small{display:block;font-size:14px;color:var(--mut)}
+</style>
+<section class="band"><div class="in"><h2>Các lần đã đo</h2><p class="mut" style="margin:6px 0 18px">Đo lại sau mỗi 4 tuần để thấy tiến bộ. Các lần đo được lưu trên trình duyệt này, đổi máy sẽ không thấy.</p><div id="hist"></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const L=['0–2','3–4','5–6','7–8','9–10'],C=['#c23a22','#ef9560','#f6dc8c','#bfe3ee','#ffffff'];
+const vn=x=>x.toFixed(1).replace('.',',');
+// id, tên, cách thử, bài tập, độ ưu tiên
+const Z=[
+['z1','Bếp trái','Đứng sát vạch bếp bên trái, dink chéo và dink thẳng sao cho bóng rơi trong bếp đối phương.','Dink chéo sân từ bên trái, đếm chuỗi 20 quả không lỗi.',3,[80,40,140,98]],
+['z2','Bếp phải','Đứng sát vạch bếp bên phải, dink chéo và dink thẳng sao cho bóng rơi trong bếp đối phương.','Dink chéo sân từ bên phải, đếm chuỗi 20 quả không lỗi.',3,[220,40,140,98]],
+['z3','Giữa sân trái','Đứng ở vùng chuyển tiếp bên trái, reset quả bóng mạnh nhắm vào chân cho rơi vào bếp.','Bạn tập đánh mạnh vào chân, bạn reset vào bếp rồi tiến lên một bước.',3,[80,138,140,98]],
+['z4','Giữa sân phải','Đứng ở vùng chuyển tiếp bên phải, reset quả bóng mạnh nhắm vào chân cho rơi vào bếp.','Reset từ bên phải, mỗi quả đạt thì tiến một bước, lỗi thì lùi một bước.',3,[220,138,140,98]],
+['z5','Cuối sân trái','Đứng ở vạch cuối bên trái, đánh xen kẽ drop vào bếp và drive qua lưới thấp.','Từ cuối sân trái, 5 quả drop rồi 5 quả drive, lặp lại 6 lượt.',2,[80,236,140,98]],
+['z6','Cuối sân phải','Đứng ở vạch cuối bên phải, đánh xen kẽ drop vào bếp và drive qua lưới thấp.','Từ cuối sân phải, 5 quả drop rồi 5 quả drive, lặp lại 6 lượt.',2,[220,236,140,98]],
+['z7','Sau vạch cuối sân','Lùi sau vạch cuối để cứu bóng sâu hoặc bóng lob, trả lại được vào sân.','Bạn tập lob sâu, bạn xoay người chạy lùi, trả bóng cao và sâu rồi lên lại bếp.',1,[80,334,280,76]],
+['z8','Ngoài biên','Ra ngoài biên để đánh Erne hoặc đánh vòng cột lưới (ATP), bóng vào sân và không phạm lỗi bếp.','Bạn tập dink sát biên, bạn bước vòng ra ngoài bếp đánh Erne, 10 quả mỗi bên.',1,[6,40,68,196]]];
+const G=[
+['Giao và trả giao',[
+['a1','Giao bóng sâu','Bóng rơi ở một phần ba cuối ô giao.','Đặt khăn sát vạch cuối, giao 30 quả nhắm vào khăn.',3],
+['a2','Giao theo hướng','Chọn trước trái tay, người hoặc góc rồi giao trúng.','Giao 10 quả cho mỗi hướng, nói hướng trước khi đánh.',1],
+['a3','Trả giao sâu','Bóng trả rơi ở một phần ba cuối sân.','Trả giao cao và sâu, 30 quả, nhắm giữa sân.',3],
+['a4','Trả giao rồi lên bếp','Kịp đứng vững ở vạch bếp trước khi đối phương đánh quả thứ ba.','Trả giao rồi chạy lên bếp, dừng chân trước khi bạn tập chạm bóng.',3]]],
+['Bóng mềm',[
+['b1','Drop quả thứ ba','Từ cuối sân, bóng rơi trong bếp hoặc dưới tầm lưới của đối phương.','Drop từ giữa sân rồi lùi dần về cuối sân, 10 quả mỗi vị trí.',3],
+['b2','Dink thuận tay','Bóng thấp, rơi trong bếp, đổi được hướng.','Dink thuận tay vào 2 mục tiêu xen kẽ, 3 phút mỗi lượt.',2],
+['b3','Dink trái tay','Bóng thấp, rơi trong bếp, đổi được hướng.','Dink trái tay chéo sân, đếm chuỗi dài nhất.',3],
+['b4','Reset bóng mạnh','Đỡ quả drive hoặc smash thành bóng mềm rơi vào bếp.','Cầm vợt lỏng, bạn tập đánh 7 phần lực, reset 3 lượt 20 quả.',3]]],
+['Tấn công',[
+['c1','Drive thuận tay','Bóng đi thấp qua lưới và vào sân.','Drive 30 quả nhắm hông phải đối phương, giữ bóng thấp.',2],
+['c2','Drive trái tay','Một hoặc hai tay, bóng đi thấp qua lưới và vào sân.','Drive trái tay từ bóng bạn tập tung, tăng lực dần.',2],
+['c3','Tăng tốc ở bếp','Speed-up đúng quả, nhắm vào người, không ra ngoài.','Dink 4 quả rồi speed-up vào vai hoặc hông, chơi tiếp đến hết điểm.',2],
+['c4','Smash','Kết thúc được bóng bổng, có chọn hướng.','Bạn tập lob ngắn, smash xen kẽ góc trái và góc phải.',2]]],
+['Phòng thủ',[
+['d1','Block volley','Chặn quả đánh mạnh ở bếp, bóng vẫn vào sân.','Đứng ở bếp chặn drive từ cuối sân, 3 lượt 20 quả.',3],
+['d2','Phản công nhanh tay','Đánh trả được khi hai bên đôi công ở bếp.','Đôi công volley ở bếp, tăng nhịp dần, 45 giây mỗi lượt.',2],
+['d3','Xử lý bóng vào người','Đỡ được bóng vào hông và vai bên tay cầm vợt.','Bạn tập đánh vào hông và vai, ưu tiên đỡ bằng trái tay.',2],
+['d4','Đỡ bóng lob','Xoay người chạy, trả lại được thay vì lùi giật.','Từ bếp, xoay người đuổi lob, 10 quả mỗi bên.',1]]],
+['Di chuyển và thể lực',[
+['e1','Split step','Dừng chân cân bằng trước khi đối phương chạm bóng.','Tiến từ cuối sân lên bếp, dừng chân theo mỗi nhịp bóng.',3],
+['e2','Di chuyển ngang ở bếp','Lướt ngang sát vạch bếp, không bắt chéo chân.','Lướt ngang dọc vạch bếp, 30 giây tập, 30 giây nghỉ, 6 lượt.',2],
+['e3','Về tư thế sẵn sàng','Vợt đưa lên trước ngực ngay sau mỗi cú đánh.','Dink, chạm vợt vào vị trí trước ngực rồi mới đánh quả tiếp.',2],
+['e4','Giữ sức cuối trận','Cuối buổi vẫn đánh và di chuyển như đầu buổi.','Chơi điểm liên tục, chỉ nghỉ 15 giây giữa các điểm, 3 lượt 5 phút.',2]]],
+['Chiến thuật và tâm lý',[
+['f1','Chọn đúng cú đánh','Biết khi nào drop, khi nào drive, khi nào kiên nhẫn dink.','Chơi điểm có luật: chỉ tấn công bóng cao hơn lưới.',3],
+['f2','Phối hợp đồng đội','Lên xuống cùng nhau, gọi bóng giữa rõ ràng.','Chơi điểm chỉ đánh vào giữa, người nhận phải gọi bóng.',2],
+['f3','Đọc đối phương','Nhận ra bên yếu và đánh vào đó đều đặn.','Mỗi ván chọn một điểm yếu của đối phương và đánh vào đó.',1],
+['f4','Giữ bình tĩnh điểm quan trọng','Không tự đánh hỏng khi tỉ số sát nút.','Chơi ván bắt đầu từ 9–9, đánh 6 ván liên tiếp.',2]]]];
+const GA=[['Khu vực sân',Z],...G],ALL=GA.flatMap(g=>g[1]),F=['name','hand','type','dupr','goal','body','len'];
+let S={a:{},f:{},z:0},old=null,rows=[],dbc=null,confirmDel=null;
+
+const mean=(a,it)=>{const v=it.map(i=>a[i[0]]).filter(Boolean);return v.length?v.reduce((x,y)=>x+y)/v.length:0};
+const keep=()=>{try{localStorage.setItem('pb-draft',JSON.stringify(S))}catch{}};
+
+$('court').innerHTML=Z.map((z,i)=>{const [x,y,w,h]=z[5],cx=x+w/2,cy=y+h/2,s=i==7;
+return `<g data-i="${i}" role="button" tabindex="0"><rect class="z" x="${x}" y="${y}" width="${w}" height="${h}"/>${s?`<rect class="z" x="366" y="${y}" width="${w}" height="${h}"/>`:''}${(s?[cx,400]:[cx]).map(c=>s?`<text x="${c}" y="${cy-22}">Ngoài</text><text x="${c}" y="${cy}">biên</text><text class="n" x="${c}" y="${cy+36}"></text>`:`<text x="${c}" y="${cy-8}">${z[1]}</text><text class="n" x="${c}" y="${cy+26}"></text>`).join('')}</g>`}).join('')+'<path d="M0 30H440" stroke="#fff" stroke-width="6"/><path d="M0 12H440M0 21H440" stroke="#ffffff90" stroke-dasharray="3 5" stroke-width="7"/>';
+$('zs').innerHTML=L.map((l,i)=>`<button data-v="${i+1}">${l}</button>`).join('');
+$('skills').innerHTML=G.map(g=>`<div><h3>${g[0]}</h3>${g[1].map(q=>`<fieldset><legend>${q[1]}</legend><p class="mut">${q[2]}</p><div class="scale">${L.map((l,i)=>`<label><input type="radio" name="${q[0]}" id="${q[0]}-${i+1}" value="${i+1}">${l}</label>`).join('')}</div></fieldset>`).join('')}</div>`).join('');
+
+const weak=()=>ALL.filter(q=>S.a[q[0]]&&S.a[q[0]]<5).sort((x,y)=>S.a[x[0]]-S.a[y[0]]||y[4]-x[4]).slice(0,4);
+const plan=()=>{const w=weak(),t=+$('f-len').value,r5=x=>Math.round(x/5)*5,wu=r5(t*.12),each=Math.floor(t*.6/w.length/5)*5;
+return w.length?[[wu,'Khởi động','Xoay khớp, chạy nhẹ, dink chậm.'],...w.map(q=>[each,q[1],q[3],L[S.a[q[0]]-1]]),[t-wu-each*w.length,'Đánh điểm và thả lỏng','Chơi ván, chủ động dùng các kỹ năng vừa tập, 5 phút cuối giãn cơ.']]:[]};
+function draw(){
+ const z=Z[S.z];$('zn').textContent=z[1];$('zq').textContent=z[2];
+ $('zc').textContent=`Đã chấm ${Z.filter(q=>S.a[q[0]]).length}/8 khu vực`;
+ document.querySelectorAll('#court g').forEach(g=>{const i=+g.dataset.i,v=S.a[Z[i][0]];g.classList.toggle('on',i==S.z);g.setAttribute('aria-label',Z[i][1]+(v?`, đạt ${L[v-1]} quả`:', chưa chấm'));
+  g.querySelectorAll('.z').forEach(r=>r.setAttribute('fill',v?C[v-1]:'#3f86c9'));g.querySelectorAll('text').forEach(t=>t.setAttribute('fill',v>1?'#10233a':'#fff'));g.querySelectorAll('.n').forEach(t=>t.textContent=v?L[v-1]:'')});
+ const o=document.querySelector('#court .on');if(o!==document.activeElement&&o.nextElementSibling?.tagName=='g'&&!$('court').contains(document.activeElement))$('court').insertBefore(o,$('court').querySelector('path'));
+ document.querySelectorAll('#zs button').forEach(b=>b.setAttribute('aria-pressed',S.a[z[0]]==b.dataset.v));
+ G.forEach(g=>g[1].forEach(q=>L.forEach((_,i)=>{$(q[0]+'-'+(i+1)).checked=S.a[q[0]]==i+1})));
+ const n=Object.keys(S.a).length,m=mean(S.a,ALL);
+ $('avg').textContent=n?vn(m):'–';$('avgt').textContent=`Điểm trung bình trên 5, đã chấm ${n}/${ALL.length} mục`;
+ const gs=GA.map(g=>mean(S.a,g[1])),lo=Math.min(...gs.filter(Boolean));
+ $('bars').innerHTML=GA.map((g,i)=>`<div class="bar${gs[i]&&gs[i]==lo&&lo<5?' low':''}"><span>${g[0]}</span><i><b style="width:${gs[i]*20}%"></b></i><span>${gs[i]?vn(gs[i]):'–'}</span></div>`).join('');
+ const p=plan();$('plan').innerHTML=p.length?p.map(r=>`<li><span class="m">${r[0]} phút</span><div><b>${r[1]}</b>${r[3]?` <span class="w">đạt ${r[3]}/10</span>`:''}<br>${r[2]}</div></li>`).join(''):`<li style="display:block">${n?'Mọi mục đã chấm đều đạt 9–10 quả. Hãy thử lại với bóng nhanh hơn hoặc đối thủ mạnh hơn.':'Chấm vài mục ở trên, bốn mục yếu nhất sẽ thành bài tập ở đây.'}</li>`;
+ keep()}
+function sync(){for(const k of F)if(S.f[k]!=null)$('f-'+k).value=S.f[k];else $('f-'+k).value=k=='len'?'120':''}
+function hist(){$('hist').innerHTML=rows.length?rows.map((r,i)=>{const a=r.a||{},m=mean(a,ALL);
+ // chỉ so các mục có ở cả hai lần đo
+ const p=rows[i+1]?.a,c=p?ALL.filter(q=>a[q[0]]&&p[q[0]]):[],d=c.length?mean(a,c)-mean(p,c):null,
+ best=GA.map(g=>[g[0],mean(a,g[1])]).filter(x=>x[1]).sort((x,y)=>x[1]-y[1])[0];
+ return `<div><span>${esc(new Date(+r.t).toLocaleDateString('vi-VN'))}${r.f?.name?' · '+esc(r.f.name):''}<small>${best?`Yếu nhất: ${best[0]} (${vn(best[1])})`:''}${d!=null?`. So với lần trước: ${d>=0?'+':'−'}${vn(Math.abs(d))}`:''}</small></span><strong>${m?vn(m):'–'}</strong><button data-d="${esc(r.id)}">${confirmDel==r.id?'Xóa hẳn?':'Xóa'}</button></div>`}).join(''):'<p>Chưa có lần đo nào. Chấm xong, bấm “Lưu lần đo này”.</p>'}
+const say=t=>$('msg').textContent=t;
+const pick=i=>{S.z=(i+8)%8;draw()};
+
+function start(d){
+ try{S=d?.a?d:JSON.parse(localStorage.getItem('pb-draft'))||S}catch{}
+ S={a:S.a||{},f:S.f||{},z:S.z|0};
+ document.querySelectorAll('#court g').forEach(g=>{const i=+g.dataset.i;g.onclick=()=>pick(i);g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(i)}}});
+ $('prev').onclick=()=>pick(S.z-1);$('next').onclick=()=>pick(S.z+1);
+ $('zs').onclick=e=>{const v=+e.target.dataset.v;if(!v)return;const k=Z[S.z][0],was=S.a[k];S.a[k]=v;if(!was){const n=Z.findIndex(q=>!S.a[q[0]]);if(n>=0)S.z=n}draw()};
+ $('skills').onchange=e=>{S.a[e.target.name]=+e.target.value;draw()};
+ for(const k of F)$('f-'+k).oninput=e=>{S.f[k]=e.target.value;k=='len'?draw():keep()};
+ $('reset').onclick=()=>{old=JSON.stringify(S);S={a:{},f:{...S.f},z:0};$('undo').hidden=false;say('Đã xóa các điểm đang chấm.');draw()};
+ $('undo').onclick=()=>{S=JSON.parse(old);$('undo').hidden=true;say('');sync();draw()};
+ $('copy').onclick=async()=>{const f=S.f,t=['KHẢO SÁT KỸ NĂNG PICKLEBALL',[f.name,f.hand,f.type,f.dupr&&'DUPR '+f.dupr].filter(Boolean).join(' · '),f.goal&&'Mục tiêu: '+f.goal,f.body&&'Lưu ý: '+f.body,`Trung bình: ${$('avg').textContent}/5`,
+  ...GA.map(g=>`\n${g[0]}\n`+g[1].map(q=>`- ${q[1]}: ${S.a[q[0]]?L[S.a[q[0]]-1]+'/10':'chưa chấm'}`).join('\n')),'\nBuổi tập',...plan().map(r=>`- ${r[0]} phút: ${r[1]}. ${r[2]}`)].filter(Boolean).join('\n');
+  try{await navigator.clipboard.writeText(t);say('Đã sao chép, dán vào tin nhắn để gửi huấn luyện viên.')}catch{say('Trình duyệt không cho sao chép.')}};
+ $('save').onclick=async()=>{if(!Object.keys(S.a).length)return say('Chấm ít nhất một mục rồi mới lưu.');
+  if(!dbc)return say('Chưa lưu được, hãy dùng “Sao chép kết quả”.');
+  const t=Date.now(),r={t,a:{...S.a},f:{...S.f}};$('save').disabled=true;say('Đang lưu…');
+  try{await dbc.doc('m'+t).set(r);rows=[{id:'m'+t,...r},...rows.filter(x=>x.id!='m'+t)];hist();say('Đã lưu lần đo.')}catch{say('Lưu không thành công. Điểm đang chấm vẫn còn, hãy thử lại.')}$('save').disabled=false};
+ $('hist').onclick=async e=>{const id=e.target.dataset.d;if(!id)return;if(confirmDel!=id){confirmDel=id;return hist()}
+  try{await dbc.doc(id).delete();rows=rows.filter(r=>r.id!=id)}catch{say('Chưa xóa được, hãy thử lại.')}confirmDel=null;hist()};
+ sync();draw();hist();
+ // lưu các lần đo trong trình duyệt này
+ const K='pb-history',put=()=>localStorage.setItem(K,JSON.stringify(store));let store={};
+ try{store=JSON.parse(localStorage.getItem(K))||{}}catch{}
+ dbc={doc:id=>({set:async r=>{store[id]=r;try{put()}catch(e){delete store[id];throw e}},delete:async()=>{const r=store[id];delete store[id];try{put()}catch(e){store[id]=r;throw e}}})};
+ rows=Object.entries(store).map(([id,r])=>({...r,id})).sort((x,y)=>y.t-x.t);hist();
+}
+start();
+}
+</script>
+</body>
+</html>
